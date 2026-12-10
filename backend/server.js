@@ -30,19 +30,42 @@
 // server.listen(3000,()=>{
 //     console.log("server is running on port 3000");
 // })
+//html content
+// const http = require("http");
+
+// const server = http.createServer((req, res) => {
+//   res.writeHead(200, { "Content-Type": "text/html" });
+
+//   res.write("<h1>Hello sahiba</h1>");
+//   res.end();
+// });
+
+// server.listen(3000, () => {
+//   console.log("Server is running on port 3000");
+// });
+//html file show
 
 const http = require("http");
+const fs = require("fs");
 
 const server = http.createServer((req, res) => {
-  res.writeHead(200, { "Content-Type": "text/html" });
 
-  res.write("<h1>Hello sahiba</h1>");
-  res.end();
+  fs.readFile("hellow.html", (err, data) => {
+
+    res.writeHead(200, { "Content-Type": "text/html" });
+
+    res.write(data);
+
+    res.end();
+
+  });
+
 });
 
 server.listen(3000, () => {
   console.log("Server is running on port 3000");
 });
+
 
 
 
