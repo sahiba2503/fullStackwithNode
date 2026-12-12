@@ -45,16 +45,43 @@
 // });
 //html file show
 
+// const http = require("http");
+// const fs = require("fs");
+
+// const server = http.createServer((req, res) => {
+
+//   fs.readFile("hellow.html", (err, data) => {
+
+//     res.writeHead(200, { "Content-Type": "text/html" });
+
+//     res.write(data);
+
+//     res.end();
+
+//   });
+
+// });
+
+// server.listen(3000, () => {
+//   console.log("Server is running on port 3000");
+// });
+
 const http = require("http");
 const fs = require("fs");
 
 const server = http.createServer((req, res) => {
 
-  fs.readFile("hellow.html", (err, data) => {
+  fs.readFile("hellow.html", "utf-8", (err, data) => {
+
+    let name = "Sahiba";
+    let age = 23;
+
+    let result = data.replace("{{name}}", name);
+    result = result.replace("{{age}}", age);
 
     res.writeHead(200, { "Content-Type": "text/html" });
 
-    res.write(data);
+    res.write(result);
 
     res.end();
 
