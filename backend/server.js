@@ -22,19 +22,35 @@
 /////////////////////
 
 
+// const fs = require("fs");
+
+// const read = fs.createReadStream("demo.txt");
+
+// read.on("data", (chunk) => {
+//    console.log(chunk.toString());
+   
+// });
+
+// read.on("end", () => {
+//     console.log("Reading completed");
+// });
+
 const fs = require("fs");
 
-const read = fs.createReadStream("demo.txt");
+const write = fs.createWriteStream("ddemo.txt");
 
-read.on("data", (chunk) => {
-   console.log(chunk.toString());
-   
+write.write("Hello everyone!\n");
+write.write("Welcome to Node.js.");
+
+write.end();
+
+write.on("finish", () => {
+    console.log("Writing completed");
 });
 
-read.on("end", () => {
-    console.log("Reading completed");
+write.on("error", (err) => {
+    console.log(err.message);
 });
-
 
 
 
