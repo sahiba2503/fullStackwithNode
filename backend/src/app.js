@@ -1,6 +1,7 @@
 const express = require("express");
 const { logger } = require("./utils");
 const authRoutes = require("./view/urls");
+exports.dotenv = require("dotenv").config(); 
 
 const app = express();
 

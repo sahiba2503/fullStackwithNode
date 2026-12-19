@@ -1,5 +1,7 @@
-const dotenv = require("dotenv")
-dotenv.config(); 
+const dotenv = require("./src/app");
+
+
+
 
 const app = require("./src/app");
 

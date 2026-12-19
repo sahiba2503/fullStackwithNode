@@ -1,6 +1,7 @@
 const users = [];
 exports.getAllUsers = (req, res) => {
   res.json({ users: users });};
+
 exports.signupUser = (req, res) => {
   const { username, password } = req.body;
   const isUserAlreadyPresent = users.find((value) => {
@@ -11,7 +12,9 @@ exports.signupUser = (req, res) => {
   }
   users.push(req.body);
   console.log({ users });
-  res.json({ success: true, message: "registered successfully" });};
+  res.json({ success: true, message: "registered successfully" });
+};
+
 exports.loginUser = (req, res) => {
   const { username, password } = req.body;
 
