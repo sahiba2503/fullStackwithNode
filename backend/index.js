@@ -1,12 +1,22 @@
-const dotenv = require("./src/app");
 
-
-
-
+const dotenv = require("dotenv");
+const mongoose = require("mongoose");
 const app = require("./src/app");
 
-const PORT = process.env.PORT || 5000;
+dotenv.config();
 
-app.listen(PORT , () =>{
-    console.log("server is running ");
+// MongoDB Connection
+mongoose.connect(process.env.MONGO_URI)
+
+.then(() => {
+    console.log("MongoDB connected successfully");
+})
+
+.catch((error) => {
+    console.log(error);
+});
+
+// Start Node.js server separately
+app.listen(process.env.PORT || 3000, () => {
+    console.log("Server is running");
 });
