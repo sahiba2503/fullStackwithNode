@@ -1,0 +1,45 @@
+
+const express = require("express");
+const User = require("../model/users");
+
+const route = express.Router();
+
+route.get("/", (req, res) => {
+  res.send("Welcome to you");
+});
+route.post("/signup", (req, res) => {
+    const { username, userpassword } = req.body;
+
+    if (!username || !userpassword) {
+        return res.json({ message: "Please enter username and password" });
+    }
+
+    User.findOne({ username: username })
+        .then((data) => {
+
+            if (data) {
+                return res.json({ message: "User already exists" });
+            }
+
+            const newUser = new User({
+                username: username,
+                userpassword: userpassword
+            });
+
+            return newUser.save()
+                .then((savedUser) => {
+                    res.json({
+                        message: "Signup successful",
+                        username: savedUser.username
+                    });
+                });
+        })
+        .catch((err) => {
+            console.log(err);
+            res.status(500).json({ message: "Something went wrong" });
+        });
+});
+
+
+
+module.exports = route;

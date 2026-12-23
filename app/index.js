@@ -1,8 +1,13 @@
 const express = require("express");
 const mongoose = require("mongoose");
+const routes = require("./controller/routes");
 
 
 const app = express();
+app.use(express.json());
+app.use("/", routes);// "/" is the base path.- routes is the router middleware.
+
+
 mongoose.connect("mongodb://127.0.0.1:27017/mynewdatabase")
 .then(()=>{
     console.log("mongodb data base is connected");
