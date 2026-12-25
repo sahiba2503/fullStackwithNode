@@ -5,6 +5,7 @@ const routes = require("./controller/routes");
 
 const app = express();
 app.use(express.json());
+
 app.use("/", routes);// "/" is the base path.- routes is the router middleware.
 
 

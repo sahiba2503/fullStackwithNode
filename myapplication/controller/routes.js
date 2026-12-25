@@ -11,6 +11,7 @@ router.get("/", (req, res) => {
 
 router.post("/signup", (req, res) => {
   const { username, password } = req.body;
+  
   if (username && password) {
     console.log("username : ", username);
     console.log("password:", password);
