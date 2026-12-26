@@ -1,10 +1,12 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const routes = require("./controller/routes");
+const logger = require("./utils");
 
 
 const app = express();
 app.use(express.json());
+app.use(logger);
 
 app.use("/", routes);// "/" is the base path.- routes is the router middleware.
 
