@@ -6,10 +6,10 @@ const logger = require("./utils");
 
 const app = express();
 app.use(express.json());
-app.use(logger);
+
 
 app.use("/", routes);// "/" is the base path.- routes is the router middleware.
-
+app.use(logger);
 
 mongoose.connect("mongodb://127.0.0.1:27017/mynewdatabase")
 .then(()=>{
