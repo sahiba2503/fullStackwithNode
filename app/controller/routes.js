@@ -61,5 +61,17 @@ route.post("/login",(req,res)=>{
    })
   }
 })
+route.delete("/delete",(req,res)=>{
+    const {username} = req.body;
+  User.findOneAndDelete({ username: username })
+    .then((result) => {
+      console.log(result);
+      res.json({ message: "account is deleted" });
+    })
+    .catch((error) => {
+      console.log(error);
+      res.json({ message: "something wrong please try again" });
+    });
 
+})
 module.exports = route;
