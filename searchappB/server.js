@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const productRoutes = require("./routes/productRoutes");
 
 const app = express();
 
@@ -15,8 +16,7 @@ mongoose.connect("mongodb://127.0.0.1:27017/smartSearch")
     console.log(error);
 });
 
-// const productRoutes = require("./routes/productRoutes");
-// app.use("/products", productRoutes);
+app.use("/", productRoutes);
 
 app.listen(3000, function() {
     console.log("Server started");
